@@ -130,6 +130,7 @@ Tenerlo claro para no confiarse:
 | Suspensión al cerrar la tapa (`50-energia`) | No hay tapa |
 | Spindown del HDD (`40-almacenamiento`) | El módulo se salta solo, sin `/srv/hdd` |
 | Firmware WiFi / gráficos Intel (`05-sistema`) | La detección por `lspci` no encuentra hardware Intel |
+| WiFi de casa (`07-red`) | La VM no tiene ninguna interfaz WiFi, solo red de cable virtual; el módulo se salta solo con un aviso |
 | Rendimiento gráfico real | Driver virtual, no la HD 4000 |
 | **La fricción real** | Los dos segundos de abrir la tapa no se miden aquí, y son el criterio de diseño central |
 
