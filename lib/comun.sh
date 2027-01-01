@@ -236,7 +236,12 @@ crea_usuario_nino() {
     salta "usuario $login ya existe"
   else
     info "Creando usuario $login ($nombre)"
-    ejecuta adduser --disabled-password --gecos "$nombre" "$login"
+    # --ingroup taller, no dejar que adduser intente crear su grupo privado
+    # de costumbre: como el grupo taller ya existe (línea de arriba), y
+    # CUENTA_COMPARTIDA vale "taller" por defecto, ese login coincide con
+    # el nombre del grupo. adduser, sin este flag, se niega en ese caso
+    # ("The group 'taller' already exists. Exiting.") en vez de reutilizarlo.
+    ejecuta adduser --disabled-password --ingroup taller --gecos "$nombre" "$login"
   fi
   ejecuta usermod -aG taller "$login"
   establece_contrasena_infantil "$login"
