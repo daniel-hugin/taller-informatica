@@ -1,0 +1,52 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisableFirefoxAccounts": true,
+    "DisablePocket": true,
+    "DisableFeedbackCommands": true,
+    "DisableProfileImport": true,
+    "DisableAppUpdate": true,
+    "DisablePrivateBrowsing": true,
+    "DisableSetDesktopBackground": true,
+    "BlockAboutConfig": true,
+    "NoDefaultBookmarks": true,
+    "OfferToSaveLogins": false,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "PopupBlocking": {
+      "Default": true,
+      "Locked": true
+    },
+    "DisableSecurityBypass": {
+      "InvalidCertificate": true,
+      "SafeBrowsing": true
+    },
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+    "ExtensionSettings": {
+      "*": {
+        "installation_mode": "blocked"
+      }
+    },
+    "SearchEngines": {
+      "Default": "Google (búsqueda segura)",
+      "PreventInstalls": true,
+      "Add": [
+        {
+          "Name": "Google (búsqueda segura)",
+          "URLTemplate": "https://www.google.com/search?q={searchTerms}&safe=active",
+          "Method": "GET",
+          "IconURL": "https://www.google.com/favicon.ico"
+        }
+      ]
+    },
+    "Homepage": {
+      "URL": "about:home",
+      "Locked": true,
+      "StartPage": "homepage"
+    }
+  }
+}

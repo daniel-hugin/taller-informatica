@@ -57,10 +57,10 @@ lib/comun.sh        helpers idempotentes y dry-run
 scripts/            módulos numerados, se ejecutan en orden
 config/             listas de paquetes y taller.conf  <- edita aquí
 skel/               configuración de XFCE, se despliega a /etc/skel
-skel-etc/           configuración del gestor de sesión, se despliega a /etc
+skel-etc/           gestor de sesión y políticas de Firefox, se despliega a /etc
 actividades/        fichas por tramo de edad
 plantillas/         bitácora imprimible, registro de tres columnas
-docs/               instalación en Debian y pruebas en VM
+docs/               instalación en Debian, pruebas en VM y políticas de Firefox
 ```
 
 La configuración vive en ficheros de datos, no dentro de los scripts. Para
