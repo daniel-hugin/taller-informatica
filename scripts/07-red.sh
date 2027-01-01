@@ -43,7 +43,13 @@ if [ -n "${INTERFAZ_WIFI:-}" ]; then
 else
   IFAZ="$(ls /sys/class/net 2>/dev/null | grep -E '^(wlp|wlan|wlx)' | head -n1)"
 fi
-[ -n "$IFAZ" ] || muere "No se encuentra una interfaz WiFi. ¿Falta el firmware? Revisa 05-sistema."
+if [ -z "$IFAZ" ]; then
+  avisa "No se encuentra ninguna interfaz WiFi (¿firmware de 05-sistema, o es"
+  avisa "una máquina sin tarjeta WiFi, como una VM de pruebas?). Se omite el"
+  avisa "resto del módulo: revisa INTERFAZ_WIFI en taller.conf si la tarjeta"
+  avisa "sí existe pero con un nombre que no empieza por wlp/wlan/wlx."
+  return 0 2>/dev/null || exit 0
+fi
 
 CONF_WPA="/etc/wpa_supplicant/wpa_supplicant-${IFAZ}.conf"
 
