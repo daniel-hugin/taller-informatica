@@ -41,7 +41,11 @@ instala_lista <(printf 'wpasupplicant\nifupdown\n')
 if [ -n "${INTERFAZ_WIFI:-}" ]; then
   IFAZ="$INTERFAZ_WIFI"
 else
-  IFAZ="$(ls /sys/class/net 2>/dev/null | grep -E '^(wlp|wlan|wlx)' | head -n1)"
+  # El "|| true" es necesario: si grep no encuentra ninguna interfaz (normal
+  # en una máquina sin WiFi, como una VM), pipefail propaga ese fallo a toda
+  # la tubería y, al ser una asignación simple, set -e mataría el script
+  # aquí mismo sin imprimir nada -- antes de poder avisar más abajo.
+  IFAZ="$(ls /sys/class/net 2>/dev/null | grep -E '^(wlp|wlan|wlx)' | head -n1 || true)"
 fi
 if [ -z "$IFAZ" ]; then
   avisa "No se encuentra ninguna interfaz WiFi (¿firmware de 05-sistema, o es"

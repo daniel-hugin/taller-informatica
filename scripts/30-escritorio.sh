@@ -76,7 +76,10 @@ if [ -d "$RAIZ/skel" ] && [ -n "$(ls -A "$RAIZ/skel" 2>/dev/null)" ]; then
 
   desincronizadas=()
   for login in "${logins_a_revisar[@]}"; do
-    home="$(getent passwd "$login" 2>/dev/null | cut -d: -f6)"
+    # El "|| true" es necesario: si el login aún no existe (p. ej. se
+    # ejecuta este módulo suelto, antes de 20-usuarios), getent falla y
+    # pipefail + set -e matarían el script aquí mismo, en silencio.
+    home="$(getent passwd "$login" 2>/dev/null | cut -d: -f6)" || true
     [ -n "$home" ] && [ -d "$home" ] || continue
 
     desincronizada=0
@@ -91,7 +94,7 @@ if [ -d "$RAIZ/skel" ] && [ -n "$(ls -A "$RAIZ/skel" 2>/dev/null)" ]; then
     salta "todas las cuentas ya tienen el escritorio del taller"
   elif [ "${SINCRONIZAR_ESCRITORIOS:-0}" = "1" ]; then
     for login in "${desincronizadas[@]}"; do
-      home="$(getent passwd "$login" | cut -d: -f6)"
+      home="$(getent passwd "$login" | cut -d: -f6)" || true
       info "Sincronizando escritorio de $login (--sincronizar-escritorios)"
       ejecuta rsync -a --chown="$login:$login" "$RAIZ/skel/" "$home/"
     done
