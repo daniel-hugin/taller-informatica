@@ -143,6 +143,11 @@ Descárgalos desde <https://library.kiwix.org> a `/srv/hdd/kiwix/`:
 Esto es lo que convierte el portátil en algo que se puede consultar de verdad
 sin internet abierto y sin problema de filtrado.
 
+Cuando haga falta internet de verdad (recursos del colegio), Firefox ya
+arranca configurado por `install.sh` — ver
+[`docs/POLITICAS-FIREFOX.md`](POLITICAS-FIREFOX.md) para qué políticas
+aplica y cómo añadir los marcadores del colegio.
+
 ## Notas sobre el T430
 
 - **BIOS al día** antes de empezar. Lenovo publicó actualizaciones hasta 2018 y
